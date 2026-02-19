@@ -9,8 +9,13 @@ import Foundation
 
 #if canImport(Darwin)
 import Darwin
-#elseif os(Linux)
+#elseif canImport(Glibc)
 import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif os(Linux)
+// Keep a clear compile-time error if neither libc module is available.
+#error("Linux libc module not found: expected Glibc or Musl")
 #endif
 
 /// Device hardware capabilities relevant to AI inference.
